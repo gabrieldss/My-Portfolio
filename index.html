@@ -5,11 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101114" />
     <script>
+      let choice;
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
-      } catch {
-        document.documentElement.dataset.theme = 'dark';
-      }
+        choice = localStorage.getItem('portfolio-theme-choice');
+        // The old version saved dark automatically. Only light was unambiguously chosen.
+        if (choice === null && localStorage.getItem('portfolio-theme') === 'light') choice = 'light';
+      } catch { /* Follow the device if storage is unavailable. */ }
+
+      const { dataset } = document.documentElement;
+      if (choice === 'light' || choice === 'dark') dataset.themeChoice = choice;
+      dataset.theme = dataset.themeChoice || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     </script>
     <meta name="description" content="Gabriel Souza — Senior Software Engineer. Full-stack development with .NET, Angular and Azure DevOps, with a focus on people and product." />
     <link rel="icon" type="image/svg+xml" href="/My-Portfolio/favicon.svg" />
@@ -17,10 +22,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet" />
     <title>Gabriel Souza — Software Engineer</title>
-    <script type="module" crossorigin src="/My-Portfolio/assets/index-i9lKQVcR.js"></script>
+    <script type="module" crossorigin src="/My-Portfolio/assets/index-CH5k-dKT.js"></script>
     <link rel="stylesheet" crossorigin href="/My-Portfolio/assets/index-D-JsvESM.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
